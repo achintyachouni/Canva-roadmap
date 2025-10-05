@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TechBuzz — Canva Pro Sales Roadmap</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --dark-blue: #211C84;
+      --oxford-blue: #4D55CC;
+      --orange: #FCA311;
+      --platinum: #E5E5E5;
+      --white: #FFFFFF;
+      --muted:#6b6b85;
+      --card-bg: #fbfbff;
+      --radius: 12px;
+      --shadow: 0 10px 30px rgba(17,17,55,0.08);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      font-family: 'Poppins',system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      margin:0;
+      background: linear-gradient(180deg, #f7f8ff 0%, #ffffff 100%);
+      color:#111029;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:24px;
+      line-height:1.45;
+    }
+
+    .container{
+      max-width:1100px;
+      margin:0 auto;
+    }
+
+    header{
+      display:flex;
+      gap:16px;
+      align-items:center;
+      margin-bottom:20px;
+    }
+    .brand {
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo {
+      width:56px; height:56px; border-radius:10px;
+      background: linear-gradient(135deg,var(--dark-blue),var(--oxford-blue));
+      display:flex;align-items:center;justify-content:center;color:var(--white);
+      box-shadow: 0 6px 18px rgba(77,85,204,0.18);
+      font-weight:700;
+      font-size:18px;
+    }
+    h1{font-size:20px;margin:0;color:var(--dark-blue)}
+    p.lead{margin:4px 0 0;color:var(--muted);font-size:14px}
+
+    /* Roadmap layout */
+    .funnel {
+      margin-top:18px;
+      display:grid;
+      gap:18px;
+      grid-template-columns: 1fr;
+    }
+
+    /* Step card */
+    .step {
+      background:var(--card-bg);
+      border-radius: var(--radius);
+      padding:18px;
+      box-shadow: var(--shadow);
+      border:1px solid rgba(77,85,204,0.04);
+    }
+    .step-header {
+      display:flex;
+      align-items:flex-start;
+      gap:14px;
+    }
+    .step-num {
+      width:44px;height:44px;border-radius:10px;
+      background:linear-gradient(135deg,var(--oxford-blue),var(--dark-blue));
+      color:white;display:flex;align-items:center;justify-content:center;
+      font-weight:700;font-size:16px;flex:0 0 44px;
+      box-shadow: 0 6px 14px rgba(17,17,55,0.08);
+    }
+    .step-title{
+      margin:0;font-weight:600;font-size:16px;color:var(--dark-blue)
+    }
+    .step-sub{margin:2px 0 0;color:var(--muted);font-size:13px}
+
+    .step-body{margin-top:14px;padding-left:58px} /* left padding aligns with header */
+
+    .bullets{display:grid;gap:8px}
+    .bullet{display:flex;gap:10px;align-items:flex-start}
+    .bullet .dot{width:10px;height:10px;border-radius:3px;margin-top:6px;background:var(--oxford-blue);flex:0 0 12px}
+    .bullet p{margin:0;color:#222233;font-size:14px}
+
+    .code {
+      margin-top:12px;background:#0f1724;color:#f8fafc;padding:10px;border-radius:8px;font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace;font-size:13px;overflow:auto;
+    }
+
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    .btn{
+      display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;border:0;font-weight:600;cursor:pointer;
+      box-shadow:none;
+    }
+    .btn-primary{background:linear-gradient(90deg,var(--oxford-blue),var(--dark-blue));color:white}
+    .btn-ghost{background:transparent;border:1px solid rgba(33,28,132,0.08);color:var(--dark-blue)}
+
+    /* two column for wider screens */
+    @media(min-width:880px){
+      .funnel{grid-template-columns: 1fr 1fr; align-items:start}
+      .step-body{padding-left:0}
+    }
+
+    /* timeline visual */
+    .timeline {
+      margin:18px 0;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+    .timeline .node{
+      width:160px;background:linear-gradient(180deg,#fff,#fbfdff);border-radius:10px;padding:12px;text-align:center;box-shadow:var(--shadow);
+      border:1px solid rgba(77,85,204,0.04);
+    }
+    .node h4{margin:0;font-size:14px;color:var(--dark-blue)}
+    .node p{margin:6px 0 0;font-size:13px;color:var(--muted)}
+
+    /* lower summary */
+    .summary {
+      margin-top:20px;background:linear-gradient(180deg,#ffffff,#fbfbff);padding:14px;border-radius:12px;border:1px solid rgba(77,85,204,0.04);
+      display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+    }
+    .summary p{margin:0;color:var(--muted)}
+    .pill {background:var(--platinum);padding:8px 10px;border-radius:999px;font-weight:600;color:var(--dark-blue);font-size:13px;border:1px solid rgba(0,0,0,0.03)}
+
+    /* collapsible */
+    .toggle{background:transparent;border:0;color:var(--oxford-blue);font-weight:600;cursor:pointer;padding:6px;border-radius:8px}
+    .panel {max-height:0;overflow:hidden;transition:max-height .35s ease;padding:0 0}
+    .panel.open {padding-top:12px}
+    .panel-content{background:linear-gradient(180deg,#ffffff,#fcfdff);padding:12px;border-radius:8px;border:1px dashed rgba(33,28,132,0.06)}
+
+    /* print friendly */
+    @media print{
+      body{padding:12px;background:white}
+      .btn, .toggle {display:none}
+      header, .timeline {page-break-inside:avoid}
+    }
+
+    /* small helpers */
+    small.muted{color:var(--muted);display:block;margin-top:6px}
+    .nowrap{white-space:nowrap}
+    .note{font-size:13px;color:var(--muted);margin-top:8px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">TB</div>
+        <div>
+          <h1>TechBuzz — Canva Pro Sales Roadmap</h1>
+          <p class="lead">Step-by-step funnel: Facebook Ads → Landing Page → WhatsApp → Payment → Delivery</p>
+        </div>
+      </div>
+      <div style="margin-left:auto;text-align:right">
+        <div class="pill">Ready-to-run • Printable</div>
+        <small class="muted" style="display:block;margin-top:6px">Last updated: Oct 2025</small>
+      </div>
+    </header>
+
+    <!-- Timeline top -->
+    <div class="timeline" aria-hidden="true">
+      <div class="node"><h4>1. Setup</h4><p>Offer + Payments + WhatsApp</p></div>
+      <div class="node"><h4>2. Landing</h4><p>Hero • Pricing • CTA</p></div>
+      <div class="node"><h4>3. Ads</h4><p>Facebook Ads → Traffic</p></div>
+      <div class="node"><h4>4. WhatsApp</h4><p>Auto Replies • Payment</p></div>
+      <div class="node"><h4>5. Delivery</h4><p>Activation • Bonuses</p></div>
+    </div>
+
+    <main class="funnel" role="main">
+
+      <!-- Step 1 -->
+      <section class="step" id="step-1">
+        <div class="step-header">
+          <div class="step-num">1</div>
+          <div>
+            <h3 class="step-title">STEP 1 — Product & Tool Setup</h3>
+            <p class="step-sub">Prepare offers, payment links, and WhatsApp Business.</p>
+          </div>
+        </div>
+
+        <div class="step-body">
+          <div class="bullets">
+            <div class="bullet"><div class="dot"></div>
+              <p><strong>Offers:</strong> 1M ₹99, 3M ₹199, 6M ₹499, 12M ₹899. (3M+ gets 5000+ templates + 2 eBooks + warranty)</p>
+            </div>
+
+            <div class="bullet"><div class="dot"></div>
+              <p><strong>Payment setup:</strong> Create 4 payment links (Cosmofeed/Razorpay/PayU). Use unique links per plan.</p>
+            </div>
+
+            <div class="bullet"><div class="dot"></div>
+              <p><strong>WhatsApp Business:</strong> Profile pic, business name TechBuzz, quick replies (plan options), greeting message.</p>
+            </div>
+
+            <div class="bullet"><div class="dot"></div>
+              <p><strong>Deliverables:</strong> Payment links, Ebook & template host links (Google Drive/Cloud), activation SOP file.</p>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-primary" onclick="copyText('1')">Copy Quick Checklist</button>
+            <button class="btn btn-ghost" onclick="togglePanel('p1')">Show Example</button>
+          </div>
+
+          <div id="p1" class="panel">
+            <div class="panel-content">
+              <pre class="code" id="code1">
+Offers:
+- 1 Month — ₹99
+- 3 Months — ₹199 (5000+ templates + 2 ebooks + warranty)
+- 6 Months — ₹499 (bonus)
+- 12 Months — ₹899 (bonus)
+
+Payment Links:
+- 1M: [PASTE_PAYMENT_LINK_1]
+- 3M: [PASTE_PAYMENT_LINK_2]
+- 6M: [PASTE_PAYMENT_LINK_3]
+- 12M: [PASTE_PAYMENT_LINK_4]
+
+WhatsApp Quick Replies:
+- "Hi, I want 1 Month"
+- "Hi, I want 3 Months"
+- "Hi, I want 6 Months"
+- "Hi, I want 12 Months"
+              </pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 2 -->
+      <section class="step" id="step-2">
+        <div class="step-header">
+          <div class="step-num">2</div>
+          <div>
+            <h3 class="step-title">STEP 2 — Landing Page Essentials</h3>
+            <p class="step-sub">Design a high-converting page that pushes users to WhatsApp.</p>
+          </div>
+        </div>
+
+        <div class="step-body">
+          <div class="bullets">
+            <div class="bullet"><div class="dot"></div>
+              <p><strong>Hero:</strong> Headline, subheadline, CTA → WhatsApp (click-to-chat pre-filled message).</p>
+            </div>
+
+            <div class="bullet"><div class="dot"></div>
+              <p><strong>Pricing section:</strong> 4 cards with plan, features, warranty tag, and “Buy on WhatsApp” button.</p>
+            </div>
+
+            <div class="bullet"><div class="dot"></div>
+              <p><strong>Proof:</strong> “Real WhatsApp Proof” screenshots grid (desktop 4/row, mobile 2/row).</p>
+            </div>
+
+            <div class="bullet"><div class="dot"></div>
+              <p><strong>FAQ & Warranty:</strong> Clear 7-day refund term & SLA (1 hour response, 24 hour fix).</p>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-primary" onclick="copyText('2')">Copy Landing Checklist</button>
+            <button class="btn btn-ghost" onclick="togglePanel('p2')">Show Example</button>
+          </div>
+
+          <div id="p2" class="panel">
+            <div class="panel-content">
+              <pre class="code" id="code2">
+WhatsApp CTA example:
+https://wa.me/917584090986?text=Hi!%20I%20want%20to%20buy%20Canva%20Pro%20(3%20Months%20Plan)%20for%20₹199.
+
+Review grid placeholders:
+- whatsapp1.jpg, whatsapp2.jpg, whatsapp3.jpg, whatsapp4.jpg
+              </pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 3 -->
+      <section class="step" id="step-3">
+        <div class="step-header">
+          <div class="step-num">3</div>
+          <div>
+            <h3 class="step-title">STEP 3 — Facebook Ads Funnel</h3>
+            <p class="step-sub">Create ads to drive traffic to the landing page or direct WhatsApp messages.</p>
+          </div>
+        </div>
+
+        <div class="step-body">
+          <div class="bullets">
+            <div class="bullet"><div class="dot"></div>
+              <p><strong>Campaign:</strong> Advantage+ (Messages) or Traffic → Landing Page. Use 'Send Message' CTA for WhatsApp.</p>
+            </div>
+
+            <div class="bullet"><div class="dot"></div>
+              <p><strong>Creative:</strong> Poster & 15s reel highlighting price, warranty & limited spots (urgency).</p>
+            </div>
+
+            <div class="bullet"><div class="dot"></div>
+              <p><strong>Targeting:</strong> India, Age 18-40, Interests: Canva, Graphic Design, Content Creator, Small Business.</p>
+            </div>
+
+            <div class="bullet"><div class="dot"></div>
+              <p><strong>Tracking:</strong> Install Facebook Pixel & track conversions (landing page view, click-to-chat event).</p>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-primary" onclick="copyText('3')">Copy Ad Copy</button>
+            <button class="btn btn-ghost" onclick="togglePanel('p3')">Show Example</button>
+          </div>
+
+          <div id="p3" class="panel">
+            <div class="panel-content">
+              <pre class="code" id="code3">
+Suggested primary text:
+"Get Canva Pro at Just ₹99! Unlock 5000+ templates + 2 ebooks + 24x7 support. 100% genuine — Instant activation. Tap to chat on WhatsApp."
+
+Headline:
+"Canva Pro — Limited Offer ₹99"
+
+CTA:
+Send Message (WhatsApp)
+              </pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 4 -->
+      <section class="step" id="step-4">
+        <div class="step-header">
+          <div class="step-num">4</div>
+          <div>
+            <h3 class="step-title">STEP 4 — WhatsApp Conversion Flow</h3>
+            <p class="step-sub">Handle chats, send payment links, confirm payments & activate access.</p>
+          </div>
+        </div>
+
+        <div class="step-body">
+          <div class="bullets">
+            <div class="bullet"><div class="dot"></div>
+              <p><strong>First message (auto-reply template):</strong> copyable quick message — friendly, lists plans, asks to confirm chosen plan.</p>
+            </div>
+
+            <div class="bullet"><div class="dot"></div>
+              <p><strong>After confirmation:</strong> Send secure payment link + instructions to send payment screenshot.</p>
+            </div>
+
+            <div class="bullet"><div class="dot"></div>
+              <p><strong>After payment:</strong> Activate access & send bonuses. Save chat screenshot for reviews.</p>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-primary" onclick="copyText('4')">Copy WhatsApp Templates</button>
+            <button class="btn btn-ghost" onclick="togglePanel('p4')">Show Example</button>
+          </div>
+
+          <div id="p4" class="panel">
+            <div class="panel-content">
+              <pre class="code" id="code4">
+Auto-reply:
+"👋 Hey! Thank you for reaching out ❤️
+I’m Achintya from TechBuzz Team 💻
+
+Here are our Canva Pro Plans:
+• 1 Month – ₹99
+• 3 Months – ₹199 (5000+ Templates + 2 Ebooks + Warranty)
+• 6 Months – ₹499
+• 12 Months – ₹899
+
+Please tell me which plan you want to activate today 😊"
+              </pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 5 -->
+      <section class="step" id="step-5">
+        <div class="step-header">
+          <div class="step-num">5</div>
+          <div>
+            <h3 class="step-title">STEP 5 — Activation, Bonuses & Aftercare</h3>
+            <p class="step-sub">Deliver access, share bonus links, request review, manage refunds if needed.</p>
+          </div>
+        </div>
+
+        <div class="step-body">
+          <div class="bullets">
+            <div class="bullet"><div class="dot"></div>
+              <p><strong>Activation SOP:</strong> How to provision Canva Pro access (document the exact steps you follow).</p>
+            </div>
+
+            <div class="bullet"><div class="dot"></div>
+              <p><strong>Deliver bonuses:</strong> Share Drive links for 5000 templates + eBook PDF links.</p>
+            </div>
+
+            <div class="bullet"><div class="dot"></div>
+              <p><strong>Warranty & refunds:</strong> If unresolved >7 days → process refund as per policy.</p>
+            </div>
+
+            <div class="bullet"><div class="dot"></div>
+              <p><strong>Collect proof:</strong> Ask for a quick screenshot/testimonial and add to your site’s proof gallery.</p>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-primary" onclick="copyText('5')">Copy Activation Checklist</button>
+            <button class="btn btn-ghost" onclick="togglePanel('p5')">Show Example</button>
+          </div>
+
+          <div id="p5" class="panel">
+            <div class="panel-content">
+              <pre class="code" id="code5">
+Activation steps (example):
+1) Receive payment screenshot
+2) Verify payment on Cosmofeed/Razorpay dashboard
+3) Provide Canva Pro access link or share account activation details
+4) Send bonuses:
+   - Templates: https://drive.google.com/...
+   - Ebook1.pdf, Ebook2.pdf
+5) Mark order as completed and ask for a quick review screenshot
+              </pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <div class="summary" role="contentinfo">
+      <div>
+        <strong>Quick Funnel Summary</strong>
+        <p class="note">Facebook Ad → Landing Page → WhatsApp CTA → Payment → Activation → Review</p>
+      </div>
+
+      <div style="display:flex;gap:8px;align-items:center">
+        <small class="muted nowrap">WhatsApp Quick Link</small>
+        <button class="btn btn-primary" onclick="copyToClipboard('https://wa.me/917584090986?text=Hi!%20I%20want%20to%20buy%20Canva%20Pro%20(3%20Months%20Plan)%20for%20₹199.')">
+          Copy Click-to-Chat
+        </button>
+      </div>
+    </div>
+
+    <footer style="margin-top:20px;text-align:center;color:var(--muted);font-size:13px">
+      © 2025 TechBuzz • Built for high conversions • Save or print this roadmap
+    </footer>
+  </div>
+
+  <script>
+    // Toggle panels
+    function togglePanel(id){
+      const el = document.getElementById(id);
+      if(!el) return;
+      const open = el.classList.toggle('open');
+      if(open){
+        el.style.maxHeight = el.scrollHeight + "px";
+      } else {
+        el.style.maxHeight = 0;
+      }
+    }
+
+    // Copy helper for specific sections
+    const snippets = {
+      '1': `Offers:
+- 1 Month — ₹99
+- 3 Months — ₹199 (5000+ templates + 2 ebooks + warranty)
+- 6 Months — ₹499
+- 12 Months — ₹899
+
+Payment Links:
+- 1M: [PASTE_PAYMENT_LINK_1]
+- 3M: [PASTE_PAYMENT_LINK_2]
+- 6M: [PASTE_PAYMENT_LINK_3]
+- 12M: [PASTE_PAYMENT_LINK_4]
+
+WhatsApp Quick Replies:
+- "Hi, I want 1 Month"
+- "Hi, I want 3 Months"
+- "Hi, I want 6 Months"
+- "Hi, I want 12 Months"`,
+      '2': `WhatsApp CTA example:
+https://wa.me/917584090986?text=Hi!%20I%20want%20to%20buy%20Canva%20Pro%20(3%20Months%20Plan)%20for%20₹199.
+
+Review grid placeholders:
+- whatsapp1.jpg, whatsapp2.jpg, whatsapp3.jpg, whatsapp4.jpg`,
+      '3': `Suggested primary text:
+"Get Canva Pro at Just ₹99! Unlock 5000+ templates + 2 ebooks + 24x7 support. 100% genuine — Instant activation. Tap to chat on WhatsApp."
+
+Headline:
+"Canva Pro — Limited Offer ₹99"
+
+CTA:
+Send Message (WhatsApp)`,
+      '4': `Auto-reply:
+"👋 Hey! Thank you for reaching out ❤️
+I’m Achintya from TechBuzz Team 💻
+
+Here are our Canva Pro Plans:
+• 1 Month – ₹99
+• 3 Months – ₹199 (5000+ Templates + 2 Ebooks + Warranty)
+• 6 Months – ₹499
+• 12 Months – ₹899
+
+Please tell me which plan you want to activate today 😊"`,
+      '5': `Activation steps (example):
+1) Receive payment screenshot
+2) Verify payment on Cosmofeed/Razorpay dashboard
+3) Provide Canva Pro access link or share account activation details
+4) Send bonuses:
+   - Templates: https://drive.google.com/...
+   - Ebook1.pdf, Ebook2.pdf
+5) Mark order as completed and ask for a quick review screenshot`
+    };
+
+    function copyText(key){
+      const text = snippets[key] || '';
+      copyToClipboard(text);
+    }
+
+    function copyToClipboard(text){
+      if(!text) return;
+      navigator.clipboard?.writeText(text).then(()=> {
+        alert('Copied to clipboard ✔️');
+      }).catch(()=> {
+        // fallback
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        alert('Copied to clipboard ✔️');
+      });
+    }
+
+    // initialize panels height 0
+    document.querySelectorAll('.panel').forEach(p=>p.style.maxHeight=0);
+
+    // small accessibility: allow toggles by keyboard (space/enter)
+    document.addEventListener('click', function(e){
+      if(e.target && e.target.classList.contains('toggle')){
+        const id = e.target.getAttribute('data-target');
+        togglePanel(id);
+      }
+    });
+  </script>
+</body>
+</html>
